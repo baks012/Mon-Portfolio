@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sory.dev — Développeur d'Applications Web & Mobile</title>
+  <meta name="description" content="Portfolio de Sory Bakayoko, développeur d'applications web & mobile à Abidjan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:image" content="assets/logo-complet.jpg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- ===== NAVIGATION (glassmorphism) ===== -->
+<header class="nav">
+  <a href="#accueil" class="logo" aria-label="Sory.dev"><img src="assets/logo.png" alt="" width="34" height="34">Sory<span>.dev</span></a>
+  <nav class="links" aria-label="Navigation">
+    <a href="#accueil" data-i18n="nav_home">Accueil</a>
+    <a href="#competences" data-i18n="nav_skills">Compétences</a>
+    <a href="#projets" data-i18n="nav_projects">Projets</a>
+    <a href="#parcours" data-i18n="nav_path">Parcours</a>
+    <a href="#contact" data-i18n="nav_contact">Contact</a>
+  </nav>
+  <div class="actions">
+    <button id="langBtn" class="btn-icon" aria-label="Langue"><b id="langLabel">FR</b> | EN</button>
+    <button id="themeBtn" class="btn-icon" aria-label="Thème"><i data-lucide="moon"></i></button>
+    <a class="btn small" href="CV_Sory_BAKAYOKO.pdf" download><i data-lucide="download"></i><span data-i18n="nav_cv">Télécharger mon CV (PDF)</span></a>
+  </div>
+</header>
+
+<main>
+<!-- ===== HERO BENTO ===== -->
+<section id="accueil" class="bento">
+  <article class="card hero">
+    <span class="badge-live"><i class="pulse"></i><span data-i18n="avail">Disponible pour stage de perfectionnement / poste d'assistant développeur</span></span>
+    <h1><span data-i18n="h1a">Bakayoko Sory — </span><em data-i18n="h1b">Développeur d'Applications Web & Mobile</em></h1>
+    <p data-i18n="sub">Jeune diplômé d'un BTS Informatique Développeur d'Applications (IDA) à Abidjan. Je conçois des solutions web, des applications de gestion et des bases de données structurées, du développement local jusqu'au déploiement cloud.</p>
+    <div class="cta">
+      <a class="btn" href="https://wa.me/2250556967845" target="_blank" rel="noopener"><i data-lucide="message-circle"></i><span data-i18n="cta_wa">Discuter sur WhatsApp</span></a>
+      <a class="btn ghost" href="#projets"><span data-i18n="cta_work">Voir mes réalisations</span><i data-lucide="arrow-down-right"></i></a>
+    </div>
+  </article>
+  <article class="card photo">
+    <img src="assets/photo.jpg" alt="Portrait de Sory Bakayoko" width="400" height="500">
+    <span class="tag">Abidjan, Côte d'Ivoire 🇨🇮</span>
+  </article>
+  <article class="card stat"><i data-lucide="graduation-cap"></i><strong>BTS IDA</strong><span data-i18n="stat1">Certifié (ISNT)</span></article>
+  <article class="card stat"><i data-lucide="zap"></i><strong data-i18n="stat2t">Immédiate</strong><span data-i18n="stat2">Disponibilité : Stage, CDD, CDI, Télétravail</span></article>
+  <a class="card stat link" href="https://github.com/baks012" target="_blank" rel="noopener"><i data-lucide="github"></i><strong>GitHub</strong><span>github.com/baks012</span></a>
+</section>
+
+<!-- ===== COMPÉTENCES ===== -->
+<section id="competences" class="section">
+  <h2 data-i18n="skills_t">Compétences Techniques</h2>
+  <div class="grid skills">
+    <article class="card"><h3 data-i18n="sk1">Langages</h3><ul class="chips" data-tech="php:PHP,javascript:JavaScript (ES6),html5:HTML5,css3:CSS3,postgresql:SQL,c:Langage C"></ul></article>
+    <article class="card"><h3 data-i18n="sk2">Bases de Données & Modélisation</h3><ul class="chips" data-tech="mysql:MySQL,supabase:Supabase (Cloud / PostgreSQL),phpmyadmin:phpMyAdmin,msaccess:Microsoft Access,merise:Méthode Merise (MCD / MLD),sql:Requêtes SQL"></ul></article>
+    <article class="card"><h3 data-i18n="sk3">Environnement & Déploiement</h3><ul class="chips" data-tech="vscode:VS Code,xampp:XAMPP (Local),vercel:Vercel (Cloud),windev:WinDev,git:Git,github:GitHub"></ul></article>
+    <article class="card"><h3 data-i18n="sk4">Design UI/UX & Vidéo</h3><ul class="chips" data-tech="photoshop:Adobe Photoshop,xd:Adobe XD,davinci:DaVinci Resolve,illustrator:Illustrator (notions),indesign:InDesign (notions)"></ul></article>
+    <article class="card"><h3 data-i18n="sk5">Systèmes & Support IT</h3><ul class="chips" data-tech="ubuntu:Ubuntu,linux:Kali Linux,vmware:VMware,virtualbox:VirtualBox"></ul><p class="note" data-i18n="sk5n">Installation d'OS & Maintenance informatique</p></article>
+  </div>
+</section>
+
+<!-- ===== PROJETS ===== -->
+<section id="projets" class="section">
+  <h2 data-i18n="proj_t">Projets Phares & Réalisations</h2>
+  <div class="filters" role="tablist">
+    <button class="f active" data-filter="all" data-i18n="f_all">Tous</button>
+    <button class="f" data-filter="web" data-i18n="f_web">Web & Cloud</button>
+    <button class="f" data-filter="php" data-i18n="f_php">PHP & Gestion</button>
+  </div>
+  <div class="grid projects">
+    <article class="card project" data-cat="web">
+      <div class="shot"><img src="assets/ivoire.jpg" alt="Aperçu Ivoire Kicks" loading="lazy"></div>
+      <h3>Ivoire Kicks <small data-i18n="p1t">— Plateforme E-commerce Sneakers</small></h3>
+      <p data-i18n="p1d">Boutique en ligne adaptée au marché ivoirien avec catalogue interactif, sélection de pointures, panier dynamique avec calcul des frais de livraison par commune (Abidjan & intérieur), tunnel de paiement Mobile Money (Wave, Orange Money, MTN MoMo, SasPay) et commande WhatsApp.</p>
+      <ul class="chips mini" data-tech="html5:HTML5,css3:CSS3,javascript:JavaScript,vercel:Vercel"></ul>
+      <a class="lnk" href="https://ivoire-kicks.vercel.app" target="_blank" rel="noopener"><span data-i18n="online">En ligne</span> <i data-lucide="external-link"></i></a>
+    </article>
+    <article class="card project" data-cat="web">
+      <div class="shot"><img src="assets/djassa.jpg" alt="Aperçu Djassa Pro" loading="lazy"></div>
+      <h3>Djassa Pro <small data-i18n="p2t">— Plateforme d'entraide & Services de proximité</small></h3>
+      <p data-i18n="p2d">Annuaire collaboratif sans commission reliant clients et artisans locaux en Côte d'Ivoire. Moteur de recherche par métier et commune, inscription prestataire avec vérification, avis certifiés et contact WhatsApp direct.</p>
+      <ul class="chips mini" data-tech="javascript:JavaScript,html5:HTML5,css3:CSS3,supabase:Supabase,vercel:Vercel"></ul>
+      <a class="lnk" href="https://djassa-pro.vercel.app" target="_blank" rel="noopener"><span data-i18n="online">En ligne</span> <i data-lucide="external-link"></i></a>
+    </article>
+    <article class="card project" data-cat="php">
+      <div class="shot"><img src="assets/linuxtech.jpg" alt="Aperçu du gestionnaire de projets LinuxTech" loading="lazy"></div>
+      <h3 data-i18n="p3t">Gestionnaire de Projets Collaboratif — Projet de Soutenance BTS (LinuxTech)</h3>
+      <span class="pill" data-i18n="p3b">Projet de Soutenance</span>
+      <p data-i18n="p3d">Application web multi-utilisateurs développée lors de mon stage chez LinuxTech : authentification sécurisée et gestion des rôles, suivi des projets, tâches, clients et participations, espace commentaires et gestion électronique de documents protégée.</p>
+      <ul class="chips mini" data-tech="php:PHP,mysql:MySQL,phpmyadmin:phpMyAdmin,html5:HTML5,css3:CSS3,xampp:XAMPP"></ul>
+    </article>
+  </div>
+</section>
+
+<!-- ===== PARCOURS ===== -->
+<section id="parcours" class="section">
+  <h2 data-i18n="path_t">Parcours Académique & Savoir-être</h2>
+  <div class="grid two">
+    <ol class="card timeline">
+      <li><time>Sept. 2026 – Déc. 2026</time><b data-i18n="t1">Stage de soutenance BTS — Entreprise LinuxTech, Abidjan</b><span data-i18n="t1d">Conception d'un gestionnaire de projets collaboratif.</span></li>
+      <li><time>2024 – 2026</time><b data-i18n="t2">BTS Informatique Développeur d'Applications (IDA)</b><span>Institut Supérieur Nanan Thérèse (ISNT), Le Plateau, Abidjan</span></li>
+      <li><time>2023 – 2024</time><b data-i18n="t3">Baccalauréat Général, Série D</b><span>Abidjan, Côte d'Ivoire</span></li>
+    </ol>
+    <article class="card">
+      <h3 data-i18n="lang_t">Langues & Atouts</h3>
+      <ul class="plain">
+        <li data-i18n="l1"><b>Français</b> : courant</li>
+        <li data-i18n="l2"><b>Anglais</b> technique et professionnel (lecture de documentations, rédaction et bases à l'oral)</li>
+        <li data-i18n="l3">Veille technologique quotidienne</li>
+        <li data-i18n="l4">Esprit d'équipe et persévérance</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" class="section">
+  <h2 data-i18n="contact_t">Contact</h2>
+  <div class="grid two">
+    <div class="contacts">
+      <a class="card c" href="https://wa.me/2250556967845" target="_blank" rel="noopener"><i data-lucide="message-circle"></i><span><b>WhatsApp</b>+225 05 56 96 78 45</span></a>
+      <a class="card c" href="mailto:sorybakayoko012@gmail.com"><i data-lucide="mail"></i><span><b>Email</b>sorybakayoko012@gmail.com</span></a>
+      <a class="card c" href="https://www.linkedin.com/in/sorybakayoko-1092523b9" target="_blank" rel="noopener"><i data-lucide="linkedin"></i><span><b>LinkedIn</b>in/sorybakayoko-1092523b9</span></a>
+      <a class="card c" href="https://github.com/baks012" target="_blank" rel="noopener"><i data-lucide="github"></i><span><b>GitHub</b>github.com/baks012</span></a>
+    </div>
+    <form id="contactForm" class="card form" novalidate>
+      <label><span data-i18n="f_name">Nom</span><input id="fName" required autocomplete="name"></label>
+      <label><span data-i18n="f_mail">Email</span><input id="fMail" type="email" autocomplete="email"></label>
+      <label><span data-i18n="f_msg">Message</span><textarea id="fMsg" rows="5" required></textarea></label>
+      <p id="formErr" class="err" role="alert" hidden></p>
+      <div class="cta">
+        <button type="button" class="btn" data-send="mail"><i data-lucide="mail"></i><span data-i18n="send_mail">Envoyer par email</span></button>
+        <button type="button" class="btn wa" data-send="wa"><i data-lucide="message-circle"></i><span data-i18n="send_wa">Envoyer par WhatsApp</span></button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">© <span id="year"></span> Sory Bakayoko — Sory.dev · <span data-i18n="foot">Conçu avec HTML, CSS & JavaScript</span></footer>
+
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
