@@ -1,0 +1,127 @@
+<div align="center">
+
+<img src="assets/logo.png" alt="Logo Sory.dev" width="110">
+
+# 🌟 Portfolio Professionnel — Bakayoko Sory
+
+![GitHub](https://img.shields.io/badge/GitHub-baks012%2Fmon--portfolio-16324F?style=for-the-badge&logo=github&logoColor=white)
+![Vercel](https://img.shields.io/badge/D%C3%A9ploy%C3%A9%20sur-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![CSS3](https://img.shields.io/badge/CSS3-Bento%20Grid-2563EB?style=for-the-badge&logo=css3&logoColor=white)
+![Mode](https://img.shields.io/badge/Th%C3%A8me-Clair%20%2F%20Sombre-3B82F6?style=for-the-badge)
+
+**[🔗 Voir le site en ligne](https://portfolio-gules-six-86.vercel.app)**
+
+</div>
+
+> **Site vitrine & portfolio professionnel** de **Bakayoko Sory**, Développeur d'Applications Web & Mobile, titulaire du BTS Informatique Développeur d'Applications (IDA). Interface moderne en **cartes Bento**, mode **clair / sombre**, 100 % responsive et **bilingue (FR / EN)**.
+
+---
+
+## 📸 Aperçu et conception
+
+Le site s'inspire des portfolios « Bento Grid & Clean Tech » : cartes aux coins arrondis, bordures subtiles, ombres douces et micro-interactions au survol.
+
+- **Charte graphique (mode clair)** : fond `#F8FAFC`, cartes blanches `#FFFFFF`, texte `#0F172A`, accents bleu nuit `#16324F` et bleu vif `#2563EB`.
+- **Charte graphique (mode sombre)** : fond `#090D16`, cartes `#111827`, texte `#F8FAFC`, accent `#3B82F6`.
+- **Typographie** : *Plus Jakarta Sans* pour les titres, *Inter* pour le corps de texte.
+- **Performances** : aucune dépendance lourde, **HTML5, CSS3 et JavaScript Vanilla** uniquement, sans framework.
+
+---
+
+## ✨ Fonctionnalités clés
+
+- 🌐 **Expérience bilingue (FR / EN)** : le bouton de langue traduit l'intégralité du site instantanément, sans recharger la page. Le choix est mémorisé.
+- 🌗 **Mode clair / sombre** : bascule en un clic, thème du système détecté automatiquement, préférence mémorisée.
+- 🧱 **Hero en Bento Grid** : présentation, photo, badge de disponibilité animé, BTS IDA, disponibilité et lien GitHub.
+- 🧰 **5 blocs de compétences** avec le logo de chaque outil :
+  - **Langages** : PHP, JavaScript (ES6), HTML5, CSS3, SQL, Langage C.
+  - **Bases de données & modélisation** : MySQL, Supabase, phpMyAdmin, Microsoft Access, Méthode Merise (MCD / MLD), requêtes SQL.
+  - **Environnement & déploiement** : VS Code, XAMPP, Vercel, WinDev, Git, GitHub.
+  - **Design UI/UX & vidéo** : Photoshop, Adobe XD, DaVinci Resolve, Illustrator et InDesign (notions).
+  - **Systèmes & support IT** : Ubuntu, Kali Linux, VMware, VirtualBox, installation d'OS et maintenance informatique.
+- 📁 **Projets avec filtre dynamique** (*Tous / Web & Cloud / PHP & Gestion*) : aperçu visuel, technologies utilisées, description et lien vers le site en ligne.
+- 🎓 **Parcours & formation** : timeline du stage de soutenance chez LinuxTech, du BTS IDA (ISNT, Le Plateau, Abidjan) et du Baccalauréat série D.
+- 📄 **Téléchargement du CV** au format PDF depuis la barre de navigation.
+- 📬 **Contact direct et immédiat** :
+  - Bouton **WhatsApp** (`+225 05 56 96 78 45`)
+  - Envoi d'**email** (`sorybakayoko012@gmail.com`)
+  - Liens **LinkedIn** et **GitHub**
+  - Formulaire fonctionnel sans serveur : il ouvre un email ou un message WhatsApp pré-rempli.
+
+---
+
+## 🛠️ Technique et outils de pile
+
+| Domaine | Technologies utilisées |
+| :--- | :--- |
+| **Structure sémantique** | HTML5 |
+| **Feuilles de style** | CSS3 moderne (variables CSS, Flexbox, CSS Grid, animations, glassmorphism) |
+| **Logique et dynamisme** | JavaScript pur ES6+ (sans jQuery ni framework) |
+| **Typographie** | Plus Jakarta Sans et Inter (via Google Fonts) |
+| **Iconographie** | Lucide Icons (interface) et Devicon (logos des technologies) |
+| **Hébergement et déploiement** | Vercel (CI/CD automatiquement relié à GitHub) |
+
+---
+
+## 📂 Structure du répertoire
+
+```text
+mon-portfolio/
+│
+├── index.html                 # Structure de la page (sections, contenu FR)
+├── style.css                  # Design system, thèmes clair/sombre, responsive
+├── script.js                  # Langue FR/EN, thème, filtre projets, formulaire
+├── CV_Sory_BAKAYOKO.pdf       # CV téléchargeable
+├── favicon.ico                # Icône d'onglet
+├── assets/
+│   ├── photo.jpg              # Photo professionnelle
+│   ├── logo.png               # Logo SB (barre de navigation)
+│   ├── logo-complet.jpg       # Logo complet (aperçu de partage)
+│   ├── apple-touch-icon.png   # Icône écran d'accueil
+│   ├── favicon-48.png         # Favicon PNG
+│   ├── ivoire.jpg             # Aperçu du projet Ivoire Kicks
+│   ├── djassa.jpg             # Aperçu du projet Djassa Pro
+│   ├── linuxtech.jpg          # Aperçu du projet LinuxTech
+│   └── icons/                 # Logos des outils (PNG / SVG)
+└── README.md                  # Documentation officielle du projet
+```
+
+---
+
+## 🚀 Lancer le projet en local
+
+```bash
+# 1. Cloner le dépôt
+git clone https://github.com/baks012/mon-portfolio.git
+
+# 2. Ouvrir le dossier dans VS Code
+cd mon-portfolio
+code .
+```
+
+Puis lancer `index.html` avec l'extension **Live Server**, ou simplement l'ouvrir dans un navigateur. Aucune installation ni compilation n'est nécessaire.
+
+> ℹ️ Une connexion internet est requise pour charger les polices Google Fonts, les icônes Lucide et les logos Devicon.
+
+## ☁️ Déploiement
+
+Le site est déployé sur **Vercel** : chaque `git push` sur la branche principale redéploie automatiquement le portfolio.
+
+---
+
+## 📞 Contact
+
+| | |
+| :--- | :--- |
+| 📱 **WhatsApp** | [+225 05 56 96 78 45](https://wa.me/2250556967845) |
+| ✉️ **Email** | [sorybakayoko012@gmail.com](mailto:sorybakayoko012@gmail.com) |
+| 💼 **LinkedIn** | [in/sorybakayoko-1092523b9](https://www.linkedin.com/in/sorybakayoko-1092523b9) |
+| 🌍 **Portfolio** | [portfolio-gules-six-86.vercel.app](https://portfolio-gules-six-86.vercel.app) |
+| 📍 **Localisation** | Abidjan, Côte d'Ivoire 🇨🇮 |
+
+<div align="center">
+
+© 2026 Bakayoko Sory — Développeur d'Applications Web & Mobile
+
+</div>
