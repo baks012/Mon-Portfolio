@@ -64,6 +64,8 @@ const EN = {
   p2d: 'Commission-free collaborative directory connecting clients and local craftsmen in Côte d\'Ivoire. Search by trade and commune, verified provider sign-up, certified reviews and direct WhatsApp contact.',
   p4t: '— Restaurant Showcase & WhatsApp Ordering Site',
   p4d: 'Showcase and ordering website for an Ivorian restaurant: 9-dish menu, search and filters, favourites, cart with offers (welcome code, family menu, free drink), WhatsApp checkout, newsletter and a Supabase (PostgreSQL) database secured with RLS, deployed on Vercel.',
+  p5t: '— 100% Local QR Code Generator',
+  p5d: 'Free web tool to create custom QR codes (colors, error correction) with instant preview, high-resolution PNG export and vector SVG. Runs 100% in the browser, with no sign-up and no data sent.',
   p3t: 'Collaborative Project Manager — BTS Defence Project (LinuxTech)', p3b: 'Defence Project',
   p3d: 'Multi-user web application built during my internship at LinuxTech: secure authentication and role management, tracking of projects, tasks, clients and participations, comment space and protected electronic document management.',
   online: 'Live',
