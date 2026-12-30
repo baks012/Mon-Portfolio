@@ -5,30 +5,43 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sory.dev — Développeur d'Applications Web & Mobile</title>
   <meta name="description" content="Portfolio de Sory Bakayoko, développeur d'applications web & mobile à Abidjan.">
+  <meta name="theme-color" id="themeColor" content="#F8FAFC">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://sory-bakayoko.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sory-bakayoko.vercel.app/">
+  <meta property="og:title" content="Sory.dev — Développeur d'Applications Web & Mobile">
+  <meta property="og:description" content="Portfolio de Sory Bakayoko, développeur d'applications web & mobile à Abidjan.">
+  <meta property="og:image" content="https://sory-bakayoko.vercel.app/assets/logo-complet.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <meta property="og:image" content="assets/logo-complet.jpg">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#accueil" data-i18n="skip">Aller au contenu</a>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
 <!-- ===== NAVIGATION (glassmorphism) ===== -->
 <header class="nav">
   <a href="#accueil" class="logo" aria-label="Sory.dev"><img src="assets/logo.png" alt="" width="34" height="34">Sory<span>.dev</span></a>
-  <nav class="links" aria-label="Navigation">
+  <nav class="links" id="navLinks" aria-label="Navigation">
     <a href="#accueil" data-i18n="nav_home">Accueil</a>
     <a href="#competences" data-i18n="nav_skills">Compétences</a>
     <a href="#projets" data-i18n="nav_projects">Projets</a>
     <a href="#parcours" data-i18n="nav_path">Parcours</a>
     <a href="#contact" data-i18n="nav_contact">Contact</a>
+    <a class="menu-cv" href="CV_Sory_BAKAYOKO.pdf" download><i data-lucide="download"></i><span data-i18n="nav_cv">Télécharger mon CV (PDF)</span></a>
   </nav>
   <div class="actions">
-    <button id="langBtn" class="btn-icon" aria-label="Langue"><span data-l="fr">FR</span><span class="sep">|</span><span data-l="en">EN</span></button>
-    <button id="themeBtn" class="btn-icon" aria-label="Thème"><i data-lucide="moon"></i></button>
+    <button id="langBtn" class="btn-icon" type="button" aria-label="Langue" data-i18n-aria="aria_lang"><span data-l="fr">FR</span><span class="sep">|</span><span data-l="en">EN</span></button>
+    <button id="themeBtn" class="btn-icon" type="button" aria-label="Thème" data-i18n-aria="aria_theme"><i data-lucide="moon"></i></button>
     <a class="btn small" href="CV_Sory_BAKAYOKO.pdf" download><i data-lucide="download"></i><span data-i18n="nav_cv">Télécharger mon CV (PDF)</span></a>
+    <button id="menuBtn" class="btn-icon menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><i data-lucide="menu" class="ico-open"></i><i data-lucide="x" class="ico-close"></i></button>
   </div>
 </header>
 
@@ -68,10 +81,10 @@
 <!-- ===== PROJETS ===== -->
 <section id="projets" class="section">
   <h2 data-i18n="proj_t">Projets Phares & Réalisations</h2>
-  <div class="filters" role="tablist">
-    <button class="f active" data-filter="all" data-i18n="f_all">Tous</button>
-    <button class="f" data-filter="web" data-i18n="f_web">Web & Cloud</button>
-    <button class="f" data-filter="php" data-i18n="f_php">PHP & Gestion</button>
+  <div class="filters" role="group" aria-label="Filtrer les projets" data-i18n-aria="aria_filters">
+    <button type="button" class="f active" data-filter="all" aria-pressed="true" data-i18n="f_all">Tous</button>
+    <button type="button" class="f" data-filter="web" aria-pressed="false" data-i18n="f_web">Web & Cloud</button>
+    <button type="button" class="f" data-filter="php" aria-pressed="false" data-i18n="f_php">PHP & Gestion</button>
   </div>
   <div class="grid projects">
     <article class="card project" data-cat="web">
@@ -87,6 +100,13 @@
       <p data-i18n="p2d">Annuaire collaboratif sans commission reliant clients et artisans locaux en Côte d'Ivoire. Moteur de recherche par métier et commune, inscription prestataire avec vérification, avis certifiés et contact WhatsApp direct.</p>
       <ul class="chips mini" data-tech="javascript:JavaScript,html5:HTML5,css3:CSS3,supabase:Supabase,vercel:Vercel"></ul>
       <a class="lnk" href="https://djassa-pro.vercel.app" target="_blank" rel="noopener"><span data-i18n="online">En ligne</span> <i data-lucide="external-link"></i></a>
+    </article>
+    <article class="card project" data-cat="web">
+      <div class="shot"><img src="assets/ivoiro-delice.jpg" alt="Aperçu Ivoiro-Délice" loading="lazy"></div>
+      <h3>Ivoiro-Délice <small data-i18n="p4t">— Site vitrine & commande WhatsApp pour restaurant</small></h3>
+      <p data-i18n="p4d">Site vitrine et commande pour un restaurant ivoirien : carte de 9 plats, recherche et filtres, favoris, panier avec offres (code BIENVENUE, menu famille, boisson offerte), commande envoyée sur WhatsApp, newsletter et base Supabase (PostgreSQL) protégée par RLS, déployé sur Vercel.</p>
+      <ul class="chips mini" data-tech="html5:HTML5,css3:CSS3,javascript:JavaScript,supabase:Supabase,vercel:Vercel"></ul>
+      <a class="lnk" href="https://ivoiro-delice.vercel.app" target="_blank" rel="noopener"><span data-i18n="online">En ligne</span> <i data-lucide="external-link"></i></a>
     </article>
     <article class="card project" data-cat="php">
       <div class="shot"><img src="assets/linuxtech.jpg" alt="Aperçu du gestionnaire de projets LinuxTech" loading="lazy"></div>
@@ -134,6 +154,7 @@
       <label><span data-i18n="f_mail">Email</span><input id="fMail" type="email" autocomplete="email"></label>
       <label><span data-i18n="f_msg">Message</span><textarea id="fMsg" rows="5" required></textarea></label>
       <p id="formErr" class="err" role="alert" hidden></p>
+      <p id="formOk" class="ok" role="status" hidden></p>
       <div class="cta">
         <button type="button" class="btn" data-send="mail"><i data-lucide="mail"></i><span data-i18n="send_mail">Envoyer par email</span></button>
         <button type="button" class="btn wa" data-send="wa"><i data-lucide="message-circle"></i><span data-i18n="send_wa">Envoyer par WhatsApp</span></button>
@@ -144,6 +165,8 @@
 </main>
 
 <footer class="foot">© <span id="year"></span> Sory Bakayoko — Sory.dev · <span data-i18n="foot">Conçu avec HTML, CSS & JavaScript</span></footer>
+
+<button id="toTop" class="toTop" type="button" aria-label="Retour en haut" data-i18n-aria="aria_top"><i data-lucide="arrow-up"></i></button>
 
 <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 <script src="script.js"></script>

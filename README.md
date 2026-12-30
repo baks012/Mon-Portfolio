@@ -82,6 +82,7 @@ mon-portfolio/
 │   ├── favicon-48.png         # Favicon PNG
 │   ├── ivoire.jpg             # Aperçu du projet Ivoire Kicks
 │   ├── djassa.jpg             # Aperçu du projet Djassa Pro
+│   ├── ivoiro-delice.jpg      # Aperçu du projet Ivoiro-Délice
 │   ├── linuxtech.jpg          # Aperçu du projet LinuxTech
 │   └── icons/                 # Logos des outils (PNG / SVG)
 └── README.md                  # Documentation officielle du projet
