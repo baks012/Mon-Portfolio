@@ -88,7 +88,7 @@ const EN = {
   p2t: '— Mutual-aid & Local Services Platform',
   p2d: "Commission-free collaborative directory connecting clients and local craftsmen in Côte d'Ivoire. Search by trade and commune, verified provider sign-up, certified reviews and direct WhatsApp contact.",
   p4t: '— Restaurant Showcase & WhatsApp Ordering Site',
-  p4d: 'Showcase and ordering website for an Ivorian restaurant: 9-dish menu, search and filters, favourites, cart with offers (welcome code, family menu, free drink), WhatsApp checkout, newsletter and a Supabase (PostgreSQL) database secured with RLS, deployed on Vercel.',
+  p4d: 'Showcase and ordering website for an Ivorian restaurant: 9-dish menu, search and filters, favourites, cart with offers (welcome code, family menu, free drink), WhatsApp checkout, newsletter, customer reviews section and a Supabase (PostgreSQL) database secured with RLS, deployed on Vercel.',
   p5t: '— 100% Local QR Code Generator',
   p5d: 'Free web tool to create custom QR codes (colors, error correction) with instant preview, high-resolution PNG export and vector SVG. Runs 100% in the browser, with no sign-up and no data sent.',
   p3t: 'Collaborative Project Manager — BTS Defence Project (LinuxTech)',
@@ -111,7 +111,8 @@ const EN = {
   f_name: 'Name', f_mail: 'Email', f_msg: 'Message',
   f_ph_name: 'Your name', f_ph_mail: 'you@example.com', f_ph_msg: 'Tell me about your project...',
   send_mail: 'Send by email', send_wa: 'Send by WhatsApp',
-  err_fields: 'Please fill in your name and message.', err_mail: 'Please enter a valid email address.',
+  err_summary: 'Please fix the following:',
+  err_name: 'Please enter your name.', err_mail: 'Please enter a valid email address.', err_msg: 'Please enter your message.',
   msg_from: 'Message from', mail_subj: 'Portfolio contact',
   form_ok_mail: 'Your email app is opening with the message ready to send.',
   form_ok_wa: 'WhatsApp is opening with your message.',
@@ -119,7 +120,8 @@ const EN = {
   foot: 'Built with HTML, CSS & JavaScript', foot_rights: 'All rights reserved'
 };
 const FR_EXTRA = {
-  err_fields: 'Veuillez renseigner votre nom et votre message.', err_mail: 'Veuillez saisir une adresse email valide.',
+  err_summary: 'Merci de corriger les points suivants :',
+  err_name: 'Veuillez renseigner votre nom.', err_mail: 'Veuillez saisir une adresse email valide.', err_msg: 'Veuillez renseigner votre message.',
   msg_from: 'Message de', mail_subj: 'Contact depuis le portfolio',
   form_ok_mail: 'Votre messagerie s\'ouvre avec le message prêt à envoyer.',
   form_ok_wa: 'WhatsApp s\'ouvre avec votre message.',
@@ -167,24 +169,52 @@ function initFilters() {
 
 /* ---------- 5. Formulaire (mailto: ou WhatsApp, sans back-end) ---------- */
 function initForm() {
-  const err = $('#formErr'), ok = $('#formOk');
-  const showErr = m => { ok.hidden = true; err.textContent = m; err.hidden = false; };
-  $$('#contactForm input, #contactForm textarea').forEach(el =>
-    el.addEventListener('input', () => { err.hidden = true; ok.hidden = true; }));
-  $$('[data-send]').forEach(btn => btn.addEventListener('click', () => {
+  const form = $('#contactForm'), err = $('#formErr'), ok = $('#formOk');
+  if (!form) return;
+  const fields = [
+    { el: $('#fName'), msg: el => el.value.trim() ? '' : t('err_name') },
+    { el: $('#fMail'), msg: el => { const v = el.value.trim(); return !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : t('err_mail'); } },
+    { el: $('#fMsg'), msg: el => el.value.trim() ? '' : t('err_msg') }
+  ];
+  const setErr = (el, m) => {
+    const box = document.getElementById(el.id + 'Err');
+    if (box) box.textContent = m;
+    if (m) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+  };
+  const clear = () => { err.hidden = true; ok.hidden = true; };
+  fields.forEach(({ el }) => el.addEventListener('input', () => { setErr(el, ''); clear(); }));
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    clear();
+    const invalid = [];
+    fields.forEach(({ el, msg }) => { const m = msg(el); setErr(el, m); if (m) invalid.push([el, m]); });
+    if (invalid.length) {
+      err.textContent = '';
+      const strong = document.createElement('strong');
+      strong.textContent = t('err_summary');
+      const ul = document.createElement('ul');
+      invalid.forEach(([el, m]) => {
+        const li = document.createElement('li'), a = document.createElement('a');
+        a.href = '#' + el.id; a.textContent = m;
+        a.addEventListener('click', ev => { ev.preventDefault(); el.focus(); });
+        li.append(a); ul.append(li);
+      });
+      err.append(strong, ul);
+      err.hidden = false;
+      err.focus();
+      return;
+    }
+    const send = e.submitter?.dataset.send || 'mail';
     const name = $('#fName').value.trim(), mail = $('#fMail').value.trim(), msg = $('#fMsg').value.trim();
-    err.hidden = true; ok.hidden = true;
-    if (!name || !msg) return showErr(t('err_fields'));
-    if (mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) return showErr(t('err_mail'));
     const body = `${msg}\n\n— ${name}${mail ? ' (' + mail + ')' : ''}`;
-    ok.textContent = t(btn.dataset.send === 'mail' ? 'form_ok_mail' : 'form_ok_wa');
+    ok.textContent = t(send === 'mail' ? 'form_ok_mail' : 'form_ok_wa');
     ok.hidden = false;
-    if (btn.dataset.send === 'mail') {
+    if (send === 'mail') {
       location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(t('mail_subj') + ' — ' + name)}&body=${encodeURIComponent(body)}`;
     } else {
       window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t('msg_from') + ' ' + name + ' :\n' + msg + (mail ? '\n' + mail : ''))}`, '_blank', 'noopener');
     }
-  }));
+  });
 }
 
 /* ---------- 6. Menu mobile ---------- */

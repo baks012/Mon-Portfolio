@@ -187,7 +187,7 @@
     <article class="project" data-cat="web">
       <div class="shot"><img src="assets/ivoiro-delice.jpg" alt="Aperçu Ivoiro-Délice" loading="lazy" decoding="async"></div>
       <h3>Ivoiro-Délice <small data-i18n="p4t">— Site vitrine &amp; commande WhatsApp pour restaurant</small></h3>
-      <p data-i18n="p4d">Site vitrine et commande pour un restaurant ivoirien : carte de 9 plats, recherche et filtres, favoris, panier avec offres (code BIENVENUE, menu famille, boisson offerte), commande envoyée sur WhatsApp, newsletter et base Supabase (PostgreSQL) protégée par RLS, déployé sur Vercel.</p>
+      <p data-i18n="p4d">Site vitrine et commande pour un restaurant ivoirien : carte de 9 plats, recherche et filtres, favoris, panier avec offres (code BIENVENUE, menu famille, boisson offerte), commande envoyée sur WhatsApp, newsletter, section avis clients et base Supabase (PostgreSQL) protégée par RLS, déployé sur Vercel.</p>
       <ul class="chips mini" data-tech="html5:HTML5,css3:CSS3,javascript:JavaScript,supabase:Supabase,vercel:Vercel"></ul>
       <div class="actions-row">
         <a class="btn primary sm" href="https://ivoiro-delice.vercel.app" target="_blank" rel="noopener"><span data-i18n="online">Voir en ligne</span><i data-lucide="external-link"></i></a>
@@ -256,16 +256,16 @@
       </div>
     </div>
     <form id="contactForm" class="form-card form" novalidate>
+      <div id="formErr" class="err error-summary" role="alert" tabindex="-1" hidden></div>
       <div class="form-row">
-        <label><span data-i18n="f_name">Nom</span><input id="fName" required autocomplete="name" placeholder="Votre nom" data-i18n-ph="f_ph_name"></label>
-        <label><span data-i18n="f_mail">Email</span><input id="fMail" type="email" autocomplete="email" placeholder="vous@exemple.com" data-i18n-ph="f_ph_mail"></label>
+        <label><span data-i18n="f_name">Nom</span><input id="fName" name="name" required autocomplete="name" placeholder="Votre nom" data-i18n-ph="f_ph_name" aria-describedby="fNameErr"><span class="field-err" id="fNameErr"></span></label>
+        <label><span data-i18n="f_mail">Email</span><input id="fMail" name="email" type="email" autocomplete="email" placeholder="vous@exemple.com" data-i18n-ph="f_ph_mail" aria-describedby="fMailErr"><span class="field-err" id="fMailErr"></span></label>
       </div>
-      <label><span data-i18n="f_msg">Message</span><textarea id="fMsg" rows="5" required placeholder="Parlez-moi de votre projet..." data-i18n-ph="f_ph_msg"></textarea></label>
-      <p id="formErr" class="err" role="alert" hidden></p>
+      <label><span data-i18n="f_msg">Message</span><textarea id="fMsg" name="message" rows="5" required placeholder="Parlez-moi de votre projet..." data-i18n-ph="f_ph_msg" aria-describedby="fMsgErr"></textarea><span class="field-err" id="fMsgErr"></span></label>
       <p id="formOk" class="ok" role="status" hidden></p>
       <div class="cta">
-        <button type="button" class="btn primary" data-send="mail"><i data-lucide="mail"></i><span data-i18n="send_mail">Envoyer par email</span></button>
-        <button type="button" class="btn wa" data-send="wa"><i data-lucide="message-circle"></i><span data-i18n="send_wa">Envoyer par WhatsApp</span></button>
+        <button type="submit" class="btn primary" data-send="mail"><i data-lucide="mail"></i><span data-i18n="send_mail">Envoyer par email</span></button>
+        <button type="submit" class="btn wa" data-send="wa"><i data-lucide="message-circle"></i><span data-i18n="send_wa">Envoyer par WhatsApp</span></button>
       </div>
     </form>
   </div>
