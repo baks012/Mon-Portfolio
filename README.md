@@ -117,7 +117,7 @@ Le site est déployé sur **Vercel** : chaque `git push` sur la branche principa
 | :--- | :--- |
 | 📱 **WhatsApp** | [+225 05 56 96 78 45](https://wa.me/2250556967845) |
 | ✉️ **Email** | [sorybakayoko012@gmail.com](mailto:sorybakayoko012@gmail.com) |
-| 💼 **LinkedIn** | [in/sorybakayoko-1092523b9](https://www.linkedin.com/in/sorybakayoko-1092523b9) |
+| 💼 **LinkedIn** | [in/sory-bakayoko-dev](https://www.linkedin.com/in/sory-bakayoko-dev) |
 | 🌍 **Portfolio** | [portfolio-gules-six-86.vercel.app](https://portfolio-gules-six-86.vercel.app) |
 | 📍 **Localisation** | Abidjan, Côte d'Ivoire 🇨🇮 |
 
