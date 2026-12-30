@@ -156,11 +156,14 @@ main{max-width:1180px;margin:auto;padding:0 20px}
   .links a{display:flex;align-items:center;min-height:44px;padding:12px 14px;border-radius:12px;font-size:.95rem}
   .links .menu-cv{display:flex;gap:8px;margin-top:6px;border-top:1px solid var(--border);border-radius:0 0 12px 12px;color:var(--accent2);font-weight:600}
   .links .menu-cv svg{width:18px;height:18px}
-  .photo{height:clamp(360px,52vw,420px);min-height:0}
-  .photo img{object-position:center 15%}
+  .photo{height:clamp(360px,100vw,460px);min-height:0}
+  .photo img{object-position:center 18%}
   .bento{grid-template-columns:1fr 1fr;grid-template-areas:"hero hero" "photo photo" "s1 s2" "s3 s3"}
   .skills{grid-template-columns:1fr}.skills .card,.skills .card:nth-child(n+4){grid-column:auto}
   .two{grid-template-columns:1fr}
+}
+@media(min-width:561px) and (max-width:960px){
+  .photo{width:min(100%,440px);height:540px;justify-self:center}
 }
 @media(max-width:560px){
   .nav{inset:8px 8px auto;padding:8px 10px 8px 12px;gap:8px}
