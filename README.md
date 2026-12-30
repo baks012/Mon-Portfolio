@@ -7,24 +7,24 @@
 ![GitHub](https://img.shields.io/badge/GitHub-baks012%2Fmon--portfolio-16324F?style=for-the-badge&logo=github&logoColor=white)
 ![Vercel](https://img.shields.io/badge/D%C3%A9ploy%C3%A9%20sur-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![CSS3](https://img.shields.io/badge/CSS3-Bento%20Grid-2563EB?style=for-the-badge&logo=css3&logoColor=white)
-![Mode](https://img.shields.io/badge/Th%C3%A8me-Clair%20%2F%20Sombre-3B82F6?style=for-the-badge)
+![CSS3](https://img.shields.io/badge/CSS3-Bleu%20%2F%20Noir%20%2F%20Rouge-2563EB?style=for-the-badge&logo=css3&logoColor=white)
+![Mode](https://img.shields.io/badge/Th%C3%A8me-Sombre%20%C3%A9l%C3%A9gant-EF4444?style=for-the-badge)
 
-**[🔗 Voir le site en ligne](https://portfolio-gules-six-86.vercel.app)**
+**[🔗 Voir le site en ligne](https://sory-bakayoko.vercel.app)**
 
 </div>
 
-> **Site vitrine & portfolio professionnel** de **Bakayoko Sory**, Développeur d'Applications Web & Mobile, titulaire du BTS Informatique Développeur d'Applications (IDA). Interface moderne en **cartes Bento**, mode **clair / sombre**, 100 % responsive et **bilingue (FR / EN)**.
+> **Site vitrine & portfolio professionnel** de **Bakayoko Sory**, Développeur d'Applications Web & Mobile, titulaire du BTS Informatique Développeur d'Applications (IDA). Interface moderne sombre **bleu / noir / rouge / blanc**, 100 % responsive et **bilingue (FR / EN)**.
 
 ---
 
 ## 📸 Aperçu et conception
 
-Le site s'inspire des portfolios « Bento Grid & Clean Tech » : cartes aux coins arrondis, bordures subtiles, ombres douces et micro-interactions au survol.
+Le site s'inspire des portfolios développeurs « Dark Tech » : fond nuit avec halos lumineux, dégradés bleu → rouge, cartes vitrées à bordure dégradée et micro-interactions fluides.
 
-- **Charte graphique (mode clair)** : fond `#F8FAFC`, cartes blanches `#FFFFFF`, texte `#0F172A`, accents bleu nuit `#16324F` et bleu vif `#2563EB`.
-- **Charte graphique (mode sombre)** : fond `#090D16`, cartes `#111827`, texte `#F8FAFC`, accent `#3B82F6`.
-- **Typographie** : *Plus Jakarta Sans* pour les titres, *Inter* pour le corps de texte.
+- **Charte graphique** : fond `#04070F`, cartes `#0B1226` / `#101B36`, texte `#F8FAFC`, accents bleu `#2563EB` / `#3B82F6` et rouge `#EF4444`.
+- **Typographie** : *Poppins* pour les titres, *Inter* pour le corps de texte.
+- **Sections** : Hero (portrait circulaire + logos technos flottants), À propos, Compétences, Services, Projets, Parcours, Contact et pied de page.
 - **Performances** : aucune dépendance lourde, **HTML5, CSS3 et JavaScript Vanilla** uniquement, sans framework.
 
 ---
@@ -32,14 +32,17 @@ Le site s'inspire des portfolios « Bento Grid & Clean Tech » : cartes aux coin
 ## ✨ Fonctionnalités clés
 
 - 🌐 **Expérience bilingue (FR / EN)** : le bouton de langue traduit l'intégralité du site instantanément, sans recharger la page. Le choix est mémorisé.
-- 🌗 **Mode clair / sombre** : bascule en un clic, thème du système détecté automatiquement, préférence mémorisée.
-- 🧱 **Hero en Bento Grid** : présentation, photo, badge de disponibilité animé, BTS IDA, disponibilité et lien GitHub.
-- 🧰 **5 blocs de compétences** avec le logo de chaque outil :
-  - **Langages** : PHP, JavaScript (ES6), HTML5, CSS3, SQL, Langage C.
+- 🌌 **Design sombre premium** : dégradés bleu → rouge, halos lumineux, bordures dégradées et animations au défilement (avec respect de `prefers-reduced-motion`).
+- 🎯 **Hero** : présentation, badge de disponibilité animé, portrait circulaire entouré de logos technos flottants, boutons vers les projets et WhatsApp.
+- 👤 **À propos** : parcours, BTS IDA, stage LinuxTech, disponibilité et téléchargement du CV.
+- 🧰 **6 blocs de compétences** avec le logo de chaque outil :
+  - **Front-end** : HTML5, CSS3, JavaScript (ES6).
+  - **Back-end** : PHP, Langage C, SQL.
   - **Bases de données & modélisation** : MySQL, Supabase, phpMyAdmin, Microsoft Access, Méthode Merise (MCD / MLD), requêtes SQL.
-  - **Environnement & déploiement** : VS Code, XAMPP, Vercel, WinDev, Git, GitHub.
   - **Design UI/UX & vidéo** : Photoshop, Adobe XD, DaVinci Resolve, Illustrator et InDesign (notions).
+  - **Outils & déploiement** : VS Code, XAMPP, Vercel, WinDev, Git, GitHub.
   - **Systèmes & support IT** : Ubuntu, Kali Linux, VMware, VirtualBox, installation d'OS et maintenance informatique.
+- 🛠️ **Services proposés** : sites vitrines, applications web sur mesure, e-commerce & WhatsApp, back-end & bases de données, design UI/UX, intégration de services, optimisation & SEO technique, déploiement & hébergement.
 - 📁 **Projets avec filtre dynamique** (*Tous / Web & Cloud / PHP & Gestion*) : aperçu visuel, technologies utilisées, description et lien vers le site en ligne.
 - 🎓 **Parcours & formation** : timeline du stage de soutenance chez LinuxTech, du BTS IDA (ISNT, Le Plateau, Abidjan) et du Baccalauréat série D.
 - 📄 **Téléchargement du CV** au format PDF depuis la barre de navigation.
@@ -58,7 +61,7 @@ Le site s'inspire des portfolios « Bento Grid & Clean Tech » : cartes aux coin
 | **Structure sémantique** | HTML5 |
 | **Feuilles de style** | CSS3 moderne (variables CSS, Flexbox, CSS Grid, animations, glassmorphism) |
 | **Logique et dynamisme** | JavaScript pur ES6+ (sans jQuery ni framework) |
-| **Typographie** | Plus Jakarta Sans et Inter (via Google Fonts) |
+| **Typographie** | Poppins et Inter (via Google Fonts) |
 | **Iconographie** | Lucide Icons (interface) et Devicon (logos des technologies) |
 | **Hébergement et déploiement** | Vercel (CI/CD automatiquement relié à GitHub) |
 
@@ -70,13 +73,13 @@ Le site s'inspire des portfolios « Bento Grid & Clean Tech » : cartes aux coin
 mon-portfolio/
 │
 ├── index.html                 # Structure de la page (sections, contenu FR)
-├── style.css                  # Design system, thèmes clair/sombre, responsive
-├── script.js                  # Langue FR/EN, thème, filtre projets, formulaire
+├── style.css                  # Design system sombre bleu/rouge, responsive
+├── script.js                  # Langue FR/EN, animations, filtre projets, formulaire
 ├── CV_Sory_BAKAYOKO.pdf       # CV téléchargeable
 ├── favicon.ico                # Icône d'onglet
 ├── assets/
 │   ├── photo.jpg              # Photo professionnelle
-│   ├── logo.png               # Logo SB (barre de navigation)
+│   ├── logo.png               # Logo SB (image README)
 │   ├── logo-complet.jpg       # Logo complet (aperçu de partage)
 │   ├── apple-touch-icon.png   # Icône écran d'accueil
 │   ├── favicon-48.png         # Favicon PNG
@@ -119,7 +122,7 @@ Le site est déployé sur **Vercel** : chaque `git push` sur la branche principa
 | 📱 **WhatsApp** | [+225 05 56 96 78 45](https://wa.me/2250556967845) |
 | ✉️ **Email** | [sorybakayoko012@gmail.com](mailto:sorybakayoko012@gmail.com) |
 | 💼 **LinkedIn** | [in/sory-bakayoko-dev](https://www.linkedin.com/in/sory-bakayoko-dev) |
-| 🌍 **Portfolio** | [portfolio-gules-six-86.vercel.app](https://portfolio-gules-six-86.vercel.app) |
+| 🌍 **Portfolio** | [sory-bakayoko.vercel.app](https://sory-bakayoko.vercel.app) |
 | 📍 **Localisation** | Abidjan, Côte d'Ivoire 🇨🇮 |
 
 <div align="center">

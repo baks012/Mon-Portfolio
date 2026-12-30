@@ -1,8 +1,8 @@
 /* ==========================================================
    Portfolio Sory.dev — JavaScript Vanilla (ES6+)
-   Sections : 1 Utilitaires · 2 Icônes technos · 3 i18n FR/EN · 4 Thème
-              5 Filtre projets · 6 Formulaire · 7 Menu mobile
-              8 Animations au défilement · 9 Défilement & navigation
+   Sections : 1 Utilitaires · 2 Icônes technos · 3 i18n FR/EN
+              4 Filtre projets · 5 Formulaire · 6 Menu mobile
+              7 Animations au défilement · 8 Défilement & navigation
    ========================================================== */
 'use strict';
 
@@ -18,7 +18,7 @@ const EMAIL = 'sorybakayoko012@gmail.com';
 
 /* ---------- 2. Icônes technologies (Devicon via CDN jsDelivr) ---------- */
 const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons';
-// Logos dessinés en local (absents de Devicon ou mal rendus) : assets/icons/<slug>.svg
+// Logos dessinés en local (absents de Devicon ou mal rendus) : assets/icons/<slug>.<ext>
 const LOCAL_ICONS = {
   phpmyadmin: 'png', msaccess: 'png', xampp: 'png', windev: 'png', vmware: 'png', virtualbox: 'png', kali: 'png', // logos fournis
   merise: 'svg', sql: 'svg', davinci: 'svg', illustrator: 'svg', indesign: 'svg', ubuntu: 'svg'               // logos dessinés
@@ -48,53 +48,86 @@ function buildChips() {
 
 /* ---------- 3. Bilingue FR / EN ---------- */
 const EN = {
-  nav_home: 'Home', nav_skills: 'Skills', nav_projects: 'Projects', nav_path: 'Background', nav_contact: 'Contact',
-  nav_cv: 'Download my CV (PDF)',
-  avail: 'Available for an internship / assistant developer position',
-  h1a: 'Bakayoko Sory — ', h1b: 'Web & Mobile Application Developer',
-  sub: 'Recent graduate of a Higher National Diploma in Application Development (BTS IDA) in Abidjan. I build web solutions, management applications and structured databases, from local development to cloud deployment.',
-  cta_wa: 'Chat on WhatsApp', cta_work: 'See my work',
-  stat1: 'Certified (ISNT)', stat2t: 'Immediate', stat2: 'Availability: Internship, Fixed-term, Permanent, Remote',
-  skills_t: 'Technical Skills', sk1: 'Languages', sk2: 'Databases & Modelling', sk3: 'Environment & Deployment',
-  sk4: 'UI/UX Design & Video', sk5: 'Systems & IT Support', sk5n: 'OS installation & IT maintenance',
-  proj_t: 'Featured Projects & Work', f_all: 'All', f_web: 'Web & Cloud', f_php: 'PHP & Management',
+  nav_home: 'Home', nav_about: 'About', nav_skills: 'Skills', nav_services: 'Services',
+  nav_projects: 'Projects', nav_path: 'Background', nav_contact: 'Contact',
+  nav_cv: 'Download my CV', aria_nav: 'Navigation', aria_menu: 'Menu', skip: 'Skip to content',
+  avail: 'Available for an internship or an assistant developer position',
+  hero_hi: "Hi, I'm", h1b: 'Web & Mobile Application Developer',
+  sub: 'Young Ivorian developer based in Abidjan, graduate of a Higher National Diploma in Application Development (BTS IDA). I build websites, management applications and databases, from local development to cloud deployment.',
+  cta_work: 'View my projects', cta_contact: "Let's collaborate",
+  about_t: 'About me',
+  about_p1: "Holder of a BTS in Application Development (IDA) from ISNT (Le Plateau, Abidjan), I turn real needs into clear, fast and easy-to-use web solutions.",
+  about_p2: "From database design with the Merise method to deployment on Vercel, I pay close attention to code quality, user experience and accessibility. I am currently doing my defence internship at LinuxTech in Abidjan.",
+  about_f1b: 'Certified BTS IDA', about_f1s: 'ISNT Le Plateau, Abidjan',
+  about_f2b: 'Defence internship', about_f2s: 'LinuxTech, Abidjan — 2026',
+  about_f3b: 'Immediately available', about_f3s: 'Internship, fixed-term, permanent, remote',
+  about_cv: 'Download my CV',
+  skills_t: 'Skills & Technologies',
+  skills_sub: 'The tools and technologies I use to build modern, fast and efficient web applications.',
+  sk1: 'Front-end', sk1d: 'Responsive, dynamic and accessible interfaces with HTML5, CSS3 and JavaScript (ES6).',
+  sk2: 'Back-end', sk2d: 'Server logic, scripts and queries with PHP, C and SQL.',
+  sk3: 'Databases & modelling', sk3d: 'Design and management of relational databases with the Merise method (MCD / MLD).',
+  sk4: 'UI/UX Design & Video', sk4d: 'Mockups, prototypes and visual editing, from design to video production.',
+  sk5: 'Tools & deployment', sk5d: 'Local development, version control and cloud hosting.',
+  sk6: 'Systems & IT support', sk6d: 'Operating system installation and computer maintenance.',
+  services_t: 'Services I provide',
+  services_sub: 'Concrete solutions to bring your ideas to life, from mockup to launch.',
+  sv1: 'Showcase websites', sv1d: 'Modern, fast and responsive websites to showcase your business and gain visibility.',
+  sv2: 'Custom web applications', sv2d: 'Management tools and business applications tailored to your real needs.',
+  sv3: 'E-commerce & WhatsApp', sv3d: 'Online stores with catalogue, cart and direct ordering through WhatsApp.',
+  sv4: 'Back-end & databases', sv4d: 'MySQL or PostgreSQL database design and server logic with PHP.',
+  sv5: 'UI/UX Design', sv5d: 'Clear mockups and prototypes for a smooth experience on mobile and desktop.',
+  sv6: 'Service integration', sv6d: 'Connecting Supabase, forms, messaging and third-party services to your application.',
+  sv7: 'Optimization & technical SEO', sv7d: 'Performance, accessibility, responsiveness and best practices for good search visibility.',
+  sv8: 'Deployment & hosting', sv8d: 'Launch on Vercel, Git/GitHub setup and version tracking.',
+  proj_t: 'Recent projects',
+  proj_sub: 'A selection of real projects designed and deployed, from showcase sites to management applications.',
+  f_all: 'All', f_web: 'Web & Cloud', f_php: 'PHP & Management', aria_filters: 'Filter projects',
   p1t: '— Sneaker E-commerce Platform',
   p1d: 'Online store tailored to the Ivorian market: interactive catalogue, size selection, dynamic cart with delivery fees per commune (Abidjan & inland), Mobile Money checkout (Wave, Orange Money, MTN MoMo, SasPay) and WhatsApp ordering.',
   p2t: '— Mutual-aid & Local Services Platform',
-  p2d: 'Commission-free collaborative directory connecting clients and local craftsmen in Côte d\'Ivoire. Search by trade and commune, verified provider sign-up, certified reviews and direct WhatsApp contact.',
+  p2d: "Commission-free collaborative directory connecting clients and local craftsmen in Côte d'Ivoire. Search by trade and commune, verified provider sign-up, certified reviews and direct WhatsApp contact.",
   p4t: '— Restaurant Showcase & WhatsApp Ordering Site',
   p4d: 'Showcase and ordering website for an Ivorian restaurant: 9-dish menu, search and filters, favourites, cart with offers (welcome code, family menu, free drink), WhatsApp checkout, newsletter and a Supabase (PostgreSQL) database secured with RLS, deployed on Vercel.',
   p5t: '— 100% Local QR Code Generator',
   p5d: 'Free web tool to create custom QR codes (colors, error correction) with instant preview, high-resolution PNG export and vector SVG. Runs 100% in the browser, with no sign-up and no data sent.',
-  p3t: 'Collaborative Project Manager — BTS Defence Project (LinuxTech)', p3b: 'Defence Project',
+  p3t: 'Collaborative Project Manager — BTS Defence Project (LinuxTech)',
+  p3b: 'Defence project',
   p3d: 'Multi-user web application built during my internship at LinuxTech: secure authentication and role management, tracking of projects, tasks, clients and participations, comment space and protected electronic document management.',
-  online: 'Live',
-  path_t: 'Education & Soft Skills',
+  online: 'View live', code_github: 'GitHub code',
+  path_t: 'Background & education',
+  path_sub: 'My academic and professional journey, along with my languages and strengths.',
   t1: 'BTS defence internship — LinuxTech, Abidjan', t1d: 'Design of a collaborative project manager.',
   t2: 'Higher National Diploma (BTS) in Application Development (IDA)',
   t3: 'General Baccalaureate, Series D',
-  lang_t: 'Languages & Strengths',
+  lang_t: 'Languages & strengths',
   l1: '<b>French</b>: fluent',
   l2: '<b>English</b>: technical and professional (reading documentation, writing and basic spoken)',
   l3: 'Daily technology watch', l4: 'Team spirit and perseverance',
-  contact_t: 'Contact', f_name: 'Name', f_mail: 'Email', f_msg: 'Message',
-  send_mail: 'Send by email', send_wa: 'Send by WhatsApp', foot: 'Built with HTML, CSS & JavaScript',
+  contact_t: 'Contact', contact_sub: 'Have a project in mind? Write to me, I reply quickly.',
+  contact_intro_t: "Let's talk about your project",
+  contact_intro: 'Always open to discussing new projects, an internship opportunity or an assistant developer position.',
+  c_loc: "Abidjan, Côte d'Ivoire",
+  f_name: 'Name', f_mail: 'Email', f_msg: 'Message',
+  f_ph_name: 'Your name', f_ph_mail: 'you@example.com', f_ph_msg: 'Tell me about your project...',
+  send_mail: 'Send by email', send_wa: 'Send by WhatsApp',
   err_fields: 'Please fill in your name and message.', err_mail: 'Please enter a valid email address.',
   msg_from: 'Message from', mail_subj: 'Portfolio contact',
   form_ok_mail: 'Your email app is opening with the message ready to send.',
   form_ok_wa: 'WhatsApp is opening with your message.',
-  aria_lang: 'Language', aria_theme: 'Theme', aria_filters: 'Filter projects', aria_top: 'Back to top',
-  skip: 'Skip to content'
+  aria_foot: 'Footer navigation', aria_lang: 'Language', aria_top: 'Back to top',
+  foot: 'Built with HTML, CSS & JavaScript', foot_rights: 'All rights reserved'
 };
 const FR_EXTRA = {
   err_fields: 'Veuillez renseigner votre nom et votre message.', err_mail: 'Veuillez saisir une adresse email valide.',
   msg_from: 'Message de', mail_subj: 'Contact depuis le portfolio',
   form_ok_mail: 'Votre messagerie s\'ouvre avec le message prêt à envoyer.',
   form_ok_wa: 'WhatsApp s\'ouvre avec votre message.',
-  aria_lang: 'Langue', aria_theme: 'Thème', aria_filters: 'Filtrer les projets', aria_top: 'Retour en haut',
+  aria_foot: 'Navigation pied de page', aria_lang: 'Langue', aria_top: 'Retour en haut',
   skip: 'Aller au contenu'
 };
 const FR = {}; // rempli à partir du HTML (texte français d'origine)
+const FR_PH = {}; // placeholders français d'origine
 let lang = 'fr';
 
 function t(key) { return (lang === 'en' ? EN : { ...FR, ...FR_EXTRA })[key] ?? FR_EXTRA[key] ?? key; }
@@ -102,35 +135,23 @@ function t(key) { return (lang === 'en' ? EN : { ...FR, ...FR_EXTRA })[key] ?? F
 function applyLang(l) {
   lang = l;
   document.documentElement.lang = l;
-  $$('[data-i18n]').forEach(el => { el.innerHTML = (l === 'en' ? EN : FR)[el.dataset.i18n] ?? el.innerHTML; });
+  const dict = l === 'en' ? EN : FR;
+  $$('[data-i18n]').forEach(el => { el.innerHTML = dict[el.dataset.i18n] ?? el.innerHTML; });
   $$('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
+  $$('[data-i18n-ph]').forEach(el => { el.placeholder = (l === 'en' ? EN : FR_PH)[el.dataset.i18nPh] ?? el.placeholder; });
   $$('#langBtn [data-l]').forEach(s => s.classList.toggle('on', s.dataset.l === l));
   document.title = l === 'en' ? 'Sory.dev — Web & Mobile Application Developer' : 'Sory.dev — Développeur d\'Applications Web & Mobile';
   store.set('lang', l);
 }
 function initLang() {
   $$('[data-i18n]').forEach(el => { FR[el.dataset.i18n] = el.innerHTML; });
+  $$('[data-i18n-ph]').forEach(el => { FR_PH[el.dataset.i18nPh] = el.placeholder; });
   const saved = store.get('lang') || (navigator.language || 'fr').slice(0, 2);
   applyLang(saved === 'en' ? 'en' : 'fr');
   $('#langBtn').addEventListener('click', () => applyLang(lang === 'fr' ? 'en' : 'fr'));
 }
 
-/* ---------- 4. Mode clair / sombre ---------- */
-function setTheme(theme) {
-  document.documentElement.dataset.theme = theme;
-  const meta = $('#themeColor'); if (meta) meta.content = theme === 'dark' ? '#090D16' : '#F8FAFC';
-  $('#themeBtn').innerHTML = `<i data-lucide="${theme === 'dark' ? 'sun' : 'moon'}"></i>`;
-  if (window.lucide) lucide.createIcons();
-  store.set('theme', theme);
-}
-function initTheme() {
-  const prefersDark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
-  setTheme(store.get('theme') || (prefersDark ? 'dark' : 'light'));
-  $('#themeBtn').addEventListener('click', () =>
-    setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
-}
-
-/* ---------- 5. Filtre des projets ---------- */
+/* ---------- 4. Filtre des projets ---------- */
 function initFilters() {
   const buttons = $$('.f'), cards = $$('.project');
   buttons.forEach(btn => btn.addEventListener('click', () => {
@@ -144,7 +165,7 @@ function initFilters() {
   }));
 }
 
-/* ---------- 6. Formulaire (mailto: ou WhatsApp, sans back-end) ---------- */
+/* ---------- 5. Formulaire (mailto: ou WhatsApp, sans back-end) ---------- */
 function initForm() {
   const err = $('#formErr'), ok = $('#formOk');
   const showErr = m => { ok.hidden = true; err.textContent = m; err.hidden = false; };
@@ -166,7 +187,7 @@ function initForm() {
   }));
 }
 
-/* ---------- 7. Menu mobile ---------- */
+/* ---------- 6. Menu mobile ---------- */
 function initMenu() {
   const nav = $('.nav'), btn = $('#menuBtn'), links = $('#navLinks');
   if (!nav || !btn || !links) return;
@@ -183,23 +204,23 @@ function initMenu() {
   addEventListener('resize', () => { if (innerWidth > 960) setOpen(false); });
 }
 
-/* ---------- 8. Animations au défilement ---------- */
+/* ---------- 7. Animations au défilement ---------- */
 function initReveal() {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const io = new IntersectionObserver(entries => {
     entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
   }, { threshold: 0.06, rootMargin: '0px 0px -36px 0px' });
-  $$('.bento > *, .section > *').forEach((el, i) => {
+  $$('.hero-copy, .hero-visual, .section-head, .about-frame, .about-copy, .skills, .services, .projects, .two, .contact-grid').forEach((el, i) => {
     el.classList.add('reveal');
-    if (el.parentElement.classList.contains('bento')) el.style.setProperty('--d', Math.min(i * 70, 280) + 'ms');
+    el.style.setProperty('--d', Math.min((i % 4) * 80, 240) + 'ms');
     io.observe(el);
   });
 }
 
-/* ---------- 9. Défilement : progression, lien actif, retour en haut ---------- */
+/* ---------- 8. Défilement : progression, lien actif, retour en haut ---------- */
 function initScroll() {
   const bar = $('#progressBar'), nav = $('.nav'), top = $('#toTop');
-  const ids = ['accueil', 'competences', 'projets', 'parcours', 'contact'];
+  const ids = ['accueil', 'apropos', 'competences', 'services', 'projets', 'parcours', 'contact'];
   const links = ids.map(id => $(`.links a[href="#${id}"]`));
   const sections = ids.map(id => document.getElementById(id));
   let ticking = false;
@@ -211,7 +232,7 @@ function initScroll() {
     if (nav) nav.classList.toggle('scrolled', y > 10);
     if (top) top.classList.toggle('show', y > 560);
     let active = 0;
-    sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= 130) active = i; });
+    sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= 140) active = i; });
     if (y + innerHeight >= document.documentElement.scrollHeight - 2) active = sections.length - 1;
     links.forEach((a, i) => {
       if (!a) return;
@@ -231,7 +252,6 @@ document.addEventListener('DOMContentLoaded', () => {
   $('#year').textContent = new Date().getFullYear();
   buildChips();
   initLang();
-  initTheme();
   initMenu();
   initReveal();
   initScroll();

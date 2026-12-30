@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="light">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sory.dev — Développeur d'Applications Web & Mobile</title>
   <meta name="description" content="Portfolio de Sory Bakayoko, développeur d'applications web & mobile à Abidjan.">
-  <meta name="theme-color" id="themeColor" content="#F8FAFC">
-  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#050814">
+  <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://sory-bakayoko.vercel.app/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sory-bakayoko.vercel.app/">
@@ -14,10 +14,9 @@
   <meta property="og:description" content="Portfolio de Sory Bakayoko, développeur d'applications web & mobile à Abidjan.">
   <meta property="og:image" content="https://sory-bakayoko.vercel.app/assets/logo-complet.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <script>try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -26,116 +25,210 @@
 <body>
 <a class="skip" href="#accueil" data-i18n="skip">Aller au contenu</a>
 <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
-<!-- ===== NAVIGATION (glassmorphism) ===== -->
+
+<!-- ===== NAVIGATION ===== -->
 <header class="nav">
-  <a href="#accueil" class="logo" aria-label="Sory.dev"><img src="assets/logo.png" alt="" width="34" height="34">Sory<span>.dev</span></a>
-  <nav class="links" id="navLinks" aria-label="Navigation">
-    <a href="#accueil" data-i18n="nav_home">Accueil</a>
-    <a href="#competences" data-i18n="nav_skills">Compétences</a>
-    <a href="#projets" data-i18n="nav_projects">Projets</a>
-    <a href="#parcours" data-i18n="nav_path">Parcours</a>
-    <a href="#contact" data-i18n="nav_contact">Contact</a>
-    <a class="menu-cv" href="CV_Sory_BAKAYOKO.pdf" download><i data-lucide="download"></i><span data-i18n="nav_cv">Télécharger mon CV (PDF)</span></a>
-  </nav>
-  <div class="actions">
-    <button id="langBtn" class="btn-icon" type="button" aria-label="Langue" data-i18n-aria="aria_lang"><span data-l="fr">FR</span><span class="sep">|</span><span data-l="en">EN</span></button>
-    <button id="themeBtn" class="btn-icon" type="button" aria-label="Thème" data-i18n-aria="aria_theme"><i data-lucide="moon"></i></button>
-    <a class="btn small" href="CV_Sory_BAKAYOKO.pdf" download><i data-lucide="download"></i><span data-i18n="nav_cv">Télécharger mon CV (PDF)</span></a>
-    <button id="menuBtn" class="btn-icon menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><i data-lucide="menu" class="ico-open"></i><i data-lucide="x" class="ico-close"></i></button>
+  <div class="nav-inner">
+    <a href="#accueil" class="logo" aria-label="Sory.dev">Sory<span class="dot">.dev</span></a>
+    <nav class="links" id="navLinks" aria-label="Navigation" data-i18n-aria="aria_nav">
+      <a href="#accueil" data-i18n="nav_home">Accueil</a>
+      <a href="#apropos" data-i18n="nav_about">À propos</a>
+      <a href="#competences" data-i18n="nav_skills">Compétences</a>
+      <a href="#services" data-i18n="nav_services">Services</a>
+      <a href="#projets" data-i18n="nav_projects">Projets</a>
+      <a href="#parcours" data-i18n="nav_path">Parcours</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+      <a class="menu-cv" href="CV_Sory_BAKAYOKO.pdf" download><i data-lucide="download"></i><span data-i18n="nav_cv">Télécharger mon CV</span></a>
+    </nav>
+    <div class="actions">
+      <button id="langBtn" class="btn-icon" type="button" aria-label="Langue" data-i18n-aria="aria_lang"><span data-l="fr">FR</span><span class="sep">|</span><span data-l="en">EN</span></button>
+      <a class="btn primary sm" href="CV_Sory_BAKAYOKO.pdf" download><i data-lucide="download"></i><span data-i18n="nav_cv">Télécharger mon CV</span></a>
+      <button id="menuBtn" class="btn-icon menu-btn" type="button" aria-label="Menu" data-i18n-aria="aria_menu" aria-expanded="false" aria-controls="navLinks"><i data-lucide="menu" class="ico-open"></i><i data-lucide="x" class="ico-close"></i></button>
+    </div>
   </div>
 </header>
 
 <main>
-<!-- ===== HERO BENTO ===== -->
-<section id="accueil" class="bento">
-  <article class="card hero">
-    <span class="badge-live"><i class="pulse"></i><span data-i18n="avail">Disponible pour stage de perfectionnement / poste d'assistant développeur</span></span>
-    <h1><span data-i18n="h1a">Bakayoko Sory — </span><em data-i18n="h1b">Développeur d'Applications Web & Mobile</em></h1>
-    <p data-i18n="sub">Jeune diplômé d'un BTS Informatique Développeur d'Applications (IDA) à Abidjan. Je conçois des solutions web, des applications de gestion et des bases de données structurées, du développement local jusqu'au déploiement cloud.</p>
+<!-- ===== HERO ===== -->
+<section id="accueil" class="hero">
+  <div class="hero-copy">
+    <span class="badge-live"><i class="pulse"></i><span data-i18n="avail">Disponible pour un stage ou un poste d'assistant développeur</span></span>
+    <h1><span class="hero-hi" data-i18n="hero_hi">Bonjour, je suis</span><span class="grad-text">Bakayoko Sory</span></h1>
+    <p class="hero-role" data-i18n="h1b">Développeur d'Applications Web &amp; Mobile</p>
+    <p class="lead" data-i18n="sub">Jeune développeur ivoirien basé à Abidjan, diplômé d'un BTS Informatique Développeur d'Applications (IDA). Je conçois des sites web, des applications de gestion et des bases de données, du développement local jusqu'au déploiement cloud.</p>
     <div class="cta">
-      <a class="btn" href="https://wa.me/2250556967845" target="_blank" rel="noopener"><i data-lucide="message-circle"></i><span data-i18n="cta_wa">Discuter sur WhatsApp</span></a>
-      <a class="btn ghost" href="#projets"><span data-i18n="cta_work">Voir mes réalisations</span><i data-lucide="arrow-down-right"></i></a>
+      <a class="btn primary" href="#projets"><i data-lucide="rocket"></i><span data-i18n="cta_work">Voir mes projets</span></a>
+      <a class="btn outline" href="https://wa.me/2250556967845" target="_blank" rel="noopener"><span data-i18n="cta_contact">Discutons ensemble</span><i data-lucide="arrow-up-right"></i></a>
     </div>
-  </article>
-  <article class="card photo">
-    <img src="assets/photo.jpg" alt="Portrait de Sory Bakayoko" width="400" height="500">
-    <span class="tag">Abidjan, Côte d'Ivoire 🇨🇮</span>
-  </article>
-  <article class="card stat"><i data-lucide="graduation-cap"></i><strong>BTS IDA</strong><span data-i18n="stat1">Certifié (ISNT)</span></article>
-  <article class="card stat"><i data-lucide="zap"></i><strong data-i18n="stat2t">Immédiate</strong><span data-i18n="stat2">Disponibilité : Stage, CDD, CDI, Télétravail</span></article>
-  <a class="card stat link" href="https://github.com/baks012" target="_blank" rel="noopener"><i data-lucide="github"></i><strong>GitHub</strong><span>github.com/baks012</span></a>
+  </div>
+  <div class="hero-visual">
+    <div class="portrait"><img src="assets/photo.jpg" alt="Portrait de Sory Bakayoko" width="575" height="718"></div>
+    <span class="bubble" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt=""></span>
+    <span class="bubble" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt=""></span>
+    <span class="bubble" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt=""></span>
+    <span class="bubble" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/php/php-original.svg" alt=""></span>
+    <span class="bubble" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mysql/mysql-original.svg" alt=""></span>
+    <span class="bubble" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/supabase/supabase-original.svg" alt=""></span>
+  </div>
+</section>
+
+<!-- ===== À PROPOS ===== -->
+<section id="apropos" class="section">
+  <div class="about">
+    <div class="about-frame"><img src="assets/photo.jpg" alt="Portrait de Sory Bakayoko" width="575" height="718" loading="lazy"></div>
+    <div class="about-copy">
+      <h2 data-i18n="about_t">À propos de moi</h2>
+      <p data-i18n="about_p1">Titulaire d'un BTS Informatique Développeur d'Applications (IDA) obtenu à l'ISNT (Le Plateau, Abidjan), je transforme des besoins concrets en solutions web claires, rapides et faciles à utiliser.</p>
+      <p data-i18n="about_p2">De la conception des bases de données avec la méthode Merise jusqu'à la mise en ligne sur Vercel, j'accorde une attention particulière à la qualité du code, à l'expérience utilisateur et à l'accessibilité. J'effectue actuellement mon stage de soutenance chez LinuxTech à Abidjan.</p>
+      <div class="facts">
+        <div class="fact"><b data-i18n="about_f1b">BTS IDA certifié</b><span data-i18n="about_f1s">ISNT Le Plateau, Abidjan</span></div>
+        <div class="fact"><b data-i18n="about_f2b">Stage de soutenance</b><span data-i18n="about_f2s">LinuxTech, Abidjan — 2026</span></div>
+        <div class="fact"><b data-i18n="about_f3b">Disponibilité immédiate</b><span data-i18n="about_f3s">Stage, CDD, CDI, télétravail</span></div>
+      </div>
+      <a class="btn primary" href="CV_Sory_BAKAYOKO.pdf" download><i data-lucide="download"></i><span data-i18n="about_cv">Télécharger mon CV</span></a>
+    </div>
+  </div>
 </section>
 
 <!-- ===== COMPÉTENCES ===== -->
 <section id="competences" class="section">
-  <h2 data-i18n="skills_t">Compétences Techniques</h2>
-  <div class="grid skills">
-    <article class="card"><h3 data-i18n="sk1">Langages</h3><ul class="chips" data-tech="php:PHP,javascript:JavaScript (ES6),html5:HTML5,css3:CSS3,sql:SQL,c:Langage C"></ul></article>
-    <article class="card"><h3 data-i18n="sk2">Bases de Données & Modélisation</h3><ul class="chips" data-tech="mysql:MySQL,supabase:Supabase (Cloud / PostgreSQL),phpmyadmin:phpMyAdmin,msaccess:Microsoft Access,merise:Méthode Merise (MCD / MLD),sql:Requêtes SQL"></ul></article>
-    <article class="card"><h3 data-i18n="sk3">Environnement & Déploiement</h3><ul class="chips" data-tech="vscode:VS Code,xampp:XAMPP (Local),vercel:Vercel (Cloud),windev:WinDev,git:Git,github:GitHub"></ul></article>
-    <article class="card"><h3 data-i18n="sk4">Design UI/UX & Vidéo</h3><ul class="chips" data-tech="photoshop:Adobe Photoshop,xd:Adobe XD,davinci:DaVinci Resolve,illustrator:Illustrator (notions),indesign:InDesign (notions)"></ul></article>
-    <article class="card"><h3 data-i18n="sk5">Systèmes & Support IT</h3><ul class="chips" data-tech="ubuntu:Ubuntu,kali:Kali Linux,vmware:VMware,virtualbox:VirtualBox"></ul><p class="note" data-i18n="sk5n">Installation d'OS & Maintenance informatique</p></article>
+  <div class="section-head">
+    <h2 data-i18n="skills_t">Compétences &amp; Technologies</h2>
+    <p data-i18n="skills_sub">Les outils et technologies que j'utilise pour concevoir des applications web modernes, rapides et efficaces.</p>
+  </div>
+  <div class="skills">
+    <article class="tile">
+      <span class="ico"><i data-lucide="code-2"></i></span>
+      <h3 data-i18n="sk1">Front-end</h3>
+      <p data-i18n="sk1d">Interfaces responsives, dynamiques et accessibles avec HTML5, CSS3 et JavaScript (ES6).</p>
+      <ul class="chips" data-tech="html5:HTML5,css3:CSS3,javascript:JavaScript (ES6)"></ul>
+    </article>
+    <article class="tile">
+      <span class="ico"><i data-lucide="server"></i></span>
+      <h3 data-i18n="sk2">Back-end</h3>
+      <p data-i18n="sk2d">Logique serveur, scripts et requêtes avec PHP, Langage C et SQL.</p>
+      <ul class="chips" data-tech="php:PHP,c:Langage C,sql:SQL"></ul>
+    </article>
+    <article class="tile">
+      <span class="ico"><i data-lucide="database"></i></span>
+      <h3 data-i18n="sk3">Bases de données &amp; modélisation</h3>
+      <p data-i18n="sk3d">Conception et gestion de bases de données relationnelles avec la méthode Merise (MCD / MLD).</p>
+      <ul class="chips" data-tech="mysql:MySQL,supabase:Supabase (Cloud / PostgreSQL),phpmyadmin:phpMyAdmin,msaccess:Microsoft Access,merise:Méthode Merise (MCD / MLD),sql:Requêtes SQL"></ul>
+    </article>
+    <article class="tile">
+      <span class="ico"><i data-lucide="palette"></i></span>
+      <h3 data-i18n="sk4">Design UI/UX &amp; Vidéo</h3>
+      <p data-i18n="sk4d">Maquettes, prototypes et retouches visuelles, du design à la production vidéo.</p>
+      <ul class="chips" data-tech="xd:Adobe XD,photoshop:Adobe Photoshop,davinci:DaVinci Resolve,illustrator:Illustrator (notions),indesign:InDesign (notions)"></ul>
+    </article>
+    <article class="tile">
+      <span class="ico"><i data-lucide="rocket"></i></span>
+      <h3 data-i18n="sk5">Outils &amp; déploiement</h3>
+      <p data-i18n="sk5d">Développement local, gestion de versions et mise en ligne cloud.</p>
+      <ul class="chips" data-tech="vscode:VS Code,xampp:XAMPP (Local),vercel:Vercel (Cloud),windev:WinDev,git:Git,github:GitHub"></ul>
+    </article>
+    <article class="tile">
+      <span class="ico"><i data-lucide="cpu"></i></span>
+      <h3 data-i18n="sk6">Systèmes &amp; support IT</h3>
+      <p data-i18n="sk6d">Installation de systèmes d'exploitation et maintenance informatique.</p>
+      <ul class="chips" data-tech="ubuntu:Ubuntu,kali:Kali Linux,vmware:VMware,virtualbox:VirtualBox"></ul>
+    </article>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services" class="section">
+  <div class="section-head">
+    <h2 data-i18n="services_t">Services proposés</h2>
+    <p data-i18n="services_sub">Des solutions concrètes pour donner vie à vos idées, de la maquette à la mise en ligne.</p>
+  </div>
+  <div class="services">
+    <article class="service"><span class="ico"><i data-lucide="monitor"></i></span><h3 data-i18n="sv1">Sites web vitrines</h3><p data-i18n="sv1d">Sites modernes, rapides et responsives pour présenter votre activité et gagner en visibilité.</p></article>
+    <article class="service"><span class="ico"><i data-lucide="app-window"></i></span><h3 data-i18n="sv2">Applications web sur mesure</h3><p data-i18n="sv2d">Outils de gestion et applications métier adaptés à vos besoins réels.</p></article>
+    <article class="service"><span class="ico"><i data-lucide="shopping-cart"></i></span><h3 data-i18n="sv3">E-commerce &amp; WhatsApp</h3><p data-i18n="sv3d">Boutiques en ligne avec catalogue, panier et commande directe via WhatsApp.</p></article>
+    <article class="service"><span class="ico"><i data-lucide="database"></i></span><h3 data-i18n="sv4">Back-end &amp; bases de données</h3><p data-i18n="sv4d">Conception de bases MySQL ou PostgreSQL et logique serveur avec PHP.</p></article>
+    <article class="service"><span class="ico"><i data-lucide="pen-tool"></i></span><h3 data-i18n="sv5">Design UI/UX</h3><p data-i18n="sv5d">Maquettes et prototypes clairs pour une expérience fluide sur mobile et ordinateur.</p></article>
+    <article class="service"><span class="ico"><i data-lucide="plug"></i></span><h3 data-i18n="sv6">Intégration de services</h3><p data-i18n="sv6d">Connexion de Supabase, formulaires, messagerie et services tiers à votre application.</p></article>
+    <article class="service"><span class="ico"><i data-lucide="gauge"></i></span><h3 data-i18n="sv7">Optimisation &amp; SEO technique</h3><p data-i18n="sv7d">Performance, accessibilité, responsive et bonnes pratiques pour être bien référencé.</p></article>
+    <article class="service"><span class="ico"><i data-lucide="cloud-upload"></i></span><h3 data-i18n="sv8">Déploiement &amp; hébergement</h3><p data-i18n="sv8d">Mise en ligne sur Vercel, configuration Git/GitHub et suivi des versions.</p></article>
   </div>
 </section>
 
 <!-- ===== PROJETS ===== -->
 <section id="projets" class="section">
-  <h2 data-i18n="proj_t">Projets Phares & Réalisations</h2>
+  <div class="section-head">
+    <h2 data-i18n="proj_t">Projets récents</h2>
+    <p data-i18n="proj_sub">Une sélection de projets réels conçus et déployés, du site vitrine à l'application de gestion.</p>
+  </div>
   <div class="filters" role="group" aria-label="Filtrer les projets" data-i18n-aria="aria_filters">
     <button type="button" class="f active" data-filter="all" aria-pressed="true" data-i18n="f_all">Tous</button>
-    <button type="button" class="f" data-filter="web" aria-pressed="false" data-i18n="f_web">Web & Cloud</button>
-    <button type="button" class="f" data-filter="php" aria-pressed="false" data-i18n="f_php">PHP & Gestion</button>
+    <button type="button" class="f" data-filter="web" aria-pressed="false" data-i18n="f_web">Web &amp; Cloud</button>
+    <button type="button" class="f" data-filter="php" aria-pressed="false" data-i18n="f_php">PHP &amp; Gestion</button>
   </div>
-  <div class="grid projects">
-    <article class="card project" data-cat="web">
-      <div class="shot"><img src="assets/ivoire.jpg" alt="Aperçu Ivoire Kicks" loading="lazy"></div>
+  <div class="projects">
+    <article class="project" data-cat="web">
+      <div class="shot"><img src="assets/ivoire.jpg" alt="Aperçu Ivoire Kicks" loading="lazy" decoding="async"></div>
       <h3>Ivoire Kicks <small data-i18n="p1t">— Plateforme E-commerce Sneakers</small></h3>
-      <p data-i18n="p1d">Boutique en ligne adaptée au marché ivoirien avec catalogue interactif, sélection de pointures, panier dynamique avec calcul des frais de livraison par commune (Abidjan & intérieur), tunnel de paiement Mobile Money (Wave, Orange Money, MTN MoMo, SasPay) et commande WhatsApp.</p>
+      <p data-i18n="p1d">Boutique en ligne adaptée au marché ivoirien avec catalogue interactif, sélection de pointures, panier dynamique avec calcul des frais de livraison par commune (Abidjan &amp; intérieur), tunnel de paiement Mobile Money (Wave, Orange Money, MTN MoMo, SasPay) et commande WhatsApp.</p>
       <ul class="chips mini" data-tech="html5:HTML5,css3:CSS3,javascript:JavaScript,vercel:Vercel"></ul>
-      <a class="lnk" href="https://ivoire-kicks.vercel.app" target="_blank" rel="noopener"><span data-i18n="online">En ligne</span> <i data-lucide="external-link"></i></a>
+      <div class="actions-row">
+        <a class="btn primary sm" href="https://ivoire-kicks.vercel.app" target="_blank" rel="noopener"><span data-i18n="online">Voir en ligne</span><i data-lucide="external-link"></i></a>
+      </div>
     </article>
-    <article class="card project" data-cat="web">
-      <div class="shot"><img src="assets/djassa.jpg" alt="Aperçu Djassa Pro" loading="lazy"></div>
-      <h3>Djassa Pro <small data-i18n="p2t">— Plateforme d'entraide & Services de proximité</small></h3>
+    <article class="project" data-cat="web">
+      <div class="shot"><img src="assets/djassa.jpg" alt="Aperçu Djassa Pro" loading="lazy" decoding="async"></div>
+      <h3>Djassa Pro <small data-i18n="p2t">— Plateforme d'entraide &amp; Services de proximité</small></h3>
       <p data-i18n="p2d">Annuaire collaboratif sans commission reliant clients et artisans locaux en Côte d'Ivoire. Moteur de recherche par métier et commune, inscription prestataire avec vérification, avis certifiés et contact WhatsApp direct.</p>
       <ul class="chips mini" data-tech="javascript:JavaScript,html5:HTML5,css3:CSS3,supabase:Supabase,vercel:Vercel"></ul>
-      <a class="lnk" href="https://djassa-pro.vercel.app" target="_blank" rel="noopener"><span data-i18n="online">En ligne</span> <i data-lucide="external-link"></i></a>
+      <div class="actions-row">
+        <a class="btn primary sm" href="https://djassa-pro.vercel.app" target="_blank" rel="noopener"><span data-i18n="online">Voir en ligne</span><i data-lucide="external-link"></i></a>
+      </div>
     </article>
-    <article class="card project" data-cat="web">
-      <div class="shot"><img src="assets/ivoiro-delice.jpg" alt="Aperçu Ivoiro-Délice" loading="lazy"></div>
-      <h3>Ivoiro-Délice <small data-i18n="p4t">— Site vitrine & commande WhatsApp pour restaurant</small></h3>
+    <article class="project" data-cat="web">
+      <div class="shot"><img src="assets/ivoiro-delice.jpg" alt="Aperçu Ivoiro-Délice" loading="lazy" decoding="async"></div>
+      <h3>Ivoiro-Délice <small data-i18n="p4t">— Site vitrine &amp; commande WhatsApp pour restaurant</small></h3>
       <p data-i18n="p4d">Site vitrine et commande pour un restaurant ivoirien : carte de 9 plats, recherche et filtres, favoris, panier avec offres (code BIENVENUE, menu famille, boisson offerte), commande envoyée sur WhatsApp, newsletter et base Supabase (PostgreSQL) protégée par RLS, déployé sur Vercel.</p>
       <ul class="chips mini" data-tech="html5:HTML5,css3:CSS3,javascript:JavaScript,supabase:Supabase,vercel:Vercel"></ul>
-      <a class="lnk" href="https://ivoiro-delice.vercel.app" target="_blank" rel="noopener"><span data-i18n="online">En ligne</span> <i data-lucide="external-link"></i></a>
+      <div class="actions-row">
+        <a class="btn primary sm" href="https://ivoiro-delice.vercel.app" target="_blank" rel="noopener"><span data-i18n="online">Voir en ligne</span><i data-lucide="external-link"></i></a>
+      </div>
     </article>
-    <article class="card project" data-cat="web">
-      <div class="shot"><img src="assets/qr-code.jpg" alt="Aperçu du Générateur de QR Code" loading="lazy"></div>
+    <article class="project" data-cat="web">
+      <div class="shot"><img src="assets/qr-code.jpg" alt="Aperçu du Générateur de QR Code" loading="lazy" decoding="async"></div>
       <h3>QR Code Generator <small data-i18n="p5t">— Générateur de QR Code 100 % local</small></h3>
       <p data-i18n="p5d">Outil web gratuit pour créer des QR codes personnalisés (couleurs, correction d'erreur) avec aperçu instantané, export PNG haute résolution et SVG vectoriel. Fonctionne 100 % dans le navigateur, sans inscription ni envoi de données.</p>
       <ul class="chips mini" data-tech="html5:HTML5,css3:CSS3,javascript:JavaScript,vercel:Vercel"></ul>
-      <a class="lnk" href="https://qr-code-generator-flame-alpha.vercel.app" target="_blank" rel="noopener"><span data-i18n="online">En ligne</span> <i data-lucide="external-link"></i></a>
+      <div class="actions-row">
+        <a class="btn primary sm" href="https://qr-code-generator-flame-alpha.vercel.app" target="_blank" rel="noopener"><span data-i18n="online">Voir en ligne</span><i data-lucide="external-link"></i></a>
+        <a class="btn outline sm" href="https://github.com/baks012/qr-code-generator" target="_blank" rel="noopener"><i data-lucide="github"></i><span data-i18n="code_github">Code GitHub</span></a>
+      </div>
     </article>
-    <article class="card project" data-cat="php">
-      <div class="shot"><img src="assets/linuxtech.jpg" alt="Aperçu du gestionnaire de projets LinuxTech" loading="lazy"></div>
+    <article class="project" data-cat="php">
+      <div class="shot"><img src="assets/linuxtech.jpg" alt="Aperçu du gestionnaire de projets LinuxTech" loading="lazy" decoding="async"></div>
       <h3 data-i18n="p3t">Gestionnaire de Projets Collaboratif — Projet de Soutenance BTS (LinuxTech)</h3>
-      <span class="pill" data-i18n="p3b">Projet de Soutenance</span>
       <p data-i18n="p3d">Application web multi-utilisateurs développée lors de mon stage chez LinuxTech : authentification sécurisée et gestion des rôles, suivi des projets, tâches, clients et participations, espace commentaires et gestion électronique de documents protégée.</p>
       <ul class="chips mini" data-tech="php:PHP,mysql:MySQL,phpmyadmin:phpMyAdmin,html5:HTML5,css3:CSS3,xampp:XAMPP"></ul>
+      <div class="actions-row">
+        <span class="pill" data-i18n="p3b">Projet de soutenance</span>
+      </div>
     </article>
   </div>
 </section>
 
 <!-- ===== PARCOURS ===== -->
 <section id="parcours" class="section">
-  <h2 data-i18n="path_t">Parcours Académique & Savoir-être</h2>
-  <div class="grid two">
-    <ol class="card timeline">
+  <div class="section-head">
+    <h2 data-i18n="path_t">Parcours &amp; formation</h2>
+    <p data-i18n="path_sub">Mon parcours académique et professionnel, ainsi que mes langues et atouts.</p>
+  </div>
+  <div class="two">
+    <ol class="panel timeline">
       <li><time>Sept. 2026 – Déc. 2026</time><b data-i18n="t1">Stage de soutenance BTS — Entreprise LinuxTech, Abidjan</b><span data-i18n="t1d">Conception d'un gestionnaire de projets collaboratif.</span></li>
       <li><time>2024 – 2026</time><b data-i18n="t2">BTS Informatique Développeur d'Applications (IDA)</b><span>Institut Supérieur Nanan Thérèse (ISNT), Le Plateau, Abidjan</span></li>
       <li><time>2023 – 2024</time><b data-i18n="t3">Baccalauréat Général, Série D</b><span>Abidjan, Côte d'Ivoire</span></li>
     </ol>
-    <article class="card">
-      <h3 data-i18n="lang_t">Langues & Atouts</h3>
+    <article class="panel">
+      <h3 data-i18n="lang_t">Langues &amp; atouts</h3>
       <ul class="plain">
         <li data-i18n="l1"><b>Français</b> : courant</li>
         <li data-i18n="l2"><b>Anglais</b> technique et professionnel (lecture de documentations, rédaction et bases à l'oral)</li>
@@ -148,22 +241,30 @@
 
 <!-- ===== CONTACT ===== -->
 <section id="contact" class="section">
-  <h2 data-i18n="contact_t">Contact</h2>
-  <div class="grid two">
-    <div class="contacts">
-      <a class="card c" href="https://wa.me/2250556967845" target="_blank" rel="noopener"><i data-lucide="message-circle"></i><span><b>WhatsApp</b>+225 05 56 96 78 45</span></a>
-      <a class="card c" href="mailto:sorybakayoko012@gmail.com"><i data-lucide="mail"></i><span><b>Email</b>sorybakayoko012@gmail.com</span></a>
-      <a class="card c" href="https://www.linkedin.com/in/sory-bakayoko-dev" target="_blank" rel="noopener"><i data-lucide="linkedin"></i><span><b>LinkedIn</b>in/sory-bakayoko-dev</span></a>
-      <a class="card c" href="https://github.com/baks012" target="_blank" rel="noopener"><i data-lucide="github"></i><span><b>GitHub</b>github.com/baks012</span></a>
+  <div class="section-head">
+    <h2 data-i18n="contact_t">Contact</h2>
+    <p data-i18n="contact_sub">Vous avez un projet en tête ? Écrivez-moi, je réponds rapidement.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-intro">
+      <h3 data-i18n="contact_intro_t">Parlons de votre projet</h3>
+      <p data-i18n="contact_intro">Toujours ouvert pour échanger sur de nouveaux projets, une opportunité de stage ou un poste d'assistant développeur.</p>
+      <div class="contact-lines">
+        <a href="mailto:sorybakayoko012@gmail.com"><span class="ico"><i data-lucide="mail"></i></span><span>sorybakayoko012@gmail.com</span></a>
+        <a href="https://wa.me/2250556967845" target="_blank" rel="noopener"><span class="ico"><i data-lucide="message-circle"></i></span><span>+225 05 56 96 78 45</span></a>
+        <span class="line"><span class="ico"><i data-lucide="map-pin"></i></span><span data-i18n="c_loc">Abidjan, Côte d'Ivoire</span></span>
+      </div>
     </div>
-    <form id="contactForm" class="card form" novalidate>
-      <label><span data-i18n="f_name">Nom</span><input id="fName" required autocomplete="name"></label>
-      <label><span data-i18n="f_mail">Email</span><input id="fMail" type="email" autocomplete="email"></label>
-      <label><span data-i18n="f_msg">Message</span><textarea id="fMsg" rows="5" required></textarea></label>
+    <form id="contactForm" class="form-card form" novalidate>
+      <div class="form-row">
+        <label><span data-i18n="f_name">Nom</span><input id="fName" required autocomplete="name" placeholder="Votre nom" data-i18n-ph="f_ph_name"></label>
+        <label><span data-i18n="f_mail">Email</span><input id="fMail" type="email" autocomplete="email" placeholder="vous@exemple.com" data-i18n-ph="f_ph_mail"></label>
+      </div>
+      <label><span data-i18n="f_msg">Message</span><textarea id="fMsg" rows="5" required placeholder="Parlez-moi de votre projet..." data-i18n-ph="f_ph_msg"></textarea></label>
       <p id="formErr" class="err" role="alert" hidden></p>
       <p id="formOk" class="ok" role="status" hidden></p>
       <div class="cta">
-        <button type="button" class="btn" data-send="mail"><i data-lucide="mail"></i><span data-i18n="send_mail">Envoyer par email</span></button>
+        <button type="button" class="btn primary" data-send="mail"><i data-lucide="mail"></i><span data-i18n="send_mail">Envoyer par email</span></button>
         <button type="button" class="btn wa" data-send="wa"><i data-lucide="message-circle"></i><span data-i18n="send_wa">Envoyer par WhatsApp</span></button>
       </div>
     </form>
@@ -171,7 +272,28 @@
 </section>
 </main>
 
-<footer class="foot">© <span id="year"></span> Sory Bakayoko — Sory.dev · <span data-i18n="foot">Conçu avec HTML, CSS & JavaScript</span></footer>
+<footer class="foot">
+  <div class="foot-inner">
+    <div class="foot-top">
+      <a href="#accueil" class="logo" aria-label="Sory.dev">Sory<span class="dot">.dev</span></a>
+      <nav class="foot-links" aria-label="Navigation pied de page" data-i18n-aria="aria_foot">
+        <a href="#accueil" data-i18n="nav_home">Accueil</a>
+        <a href="#apropos" data-i18n="nav_about">À propos</a>
+        <a href="#competences" data-i18n="nav_skills">Compétences</a>
+        <a href="#services" data-i18n="nav_services">Services</a>
+        <a href="#projets" data-i18n="nav_projects">Projets</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </nav>
+      <div class="socials">
+        <a href="https://github.com/baks012" target="_blank" rel="noopener" aria-label="GitHub"><i data-lucide="github"></i></a>
+        <a href="https://www.linkedin.com/in/sory-bakayoko-dev" target="_blank" rel="noopener" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+        <a href="https://wa.me/2250556967845" target="_blank" rel="noopener" aria-label="WhatsApp"><i data-lucide="message-circle"></i></a>
+        <a href="mailto:sorybakayoko012@gmail.com" aria-label="Email"><i data-lucide="mail"></i></a>
+      </div>
+    </div>
+    <div class="foot-bottom">© <span id="year"></span> Bakayoko Sory — Sory.dev · <span data-i18n="foot">Conçu avec HTML, CSS &amp; JavaScript</span> · <span data-i18n="foot_rights">Tous droits réservés</span></div>
+  </div>
+</footer>
 
 <button id="toTop" class="toTop" type="button" aria-label="Retour en haut" data-i18n-aria="aria_top"><i data-lucide="arrow-up"></i></button>
 
